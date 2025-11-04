@@ -1,0 +1,25 @@
+<%= turbo_frame_tag post do %>
+  <div>
+    <h2><%=post.author.username%></h2>
+
+    <%= post.content %>
+    <br>
+
+    <% if current_user == post.author %>
+      <br>
+      <%= button_to "Delete",
+                      post_path(post),
+                      method: :delete, data: {
+                      turbo_confirm: "Are you sure?" } %>
+      <br>
+        <%= link_to 'Edit this Post', edit_post_path(post) %>
+    <% end %>
+    <br>
+
+      <%= link_to 'Go to Post?', post_path(post), data: { turbo_frame: "_top" } %>
+      <br>
+      <p>Comments: <%= post.comments.count %></p>
+  </div>
+<% end %>
+  <br>
+  <br>

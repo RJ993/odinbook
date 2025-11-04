@@ -1,0 +1,21 @@
+
+<%= turbo_frame_tag comment do %>
+
+    <h2><%=comment.author.username%></h2>
+
+    <p>
+      <%= comment.content %>
+    </p>
+    <br>
+
+    <% if current_user == comment.author %>
+      <br>
+      <%= button_to "Delete",
+                      post_comment_path(@post, comment),
+                      method: :delete, data: {
+                      turbo_confirm: "Are you sure?" } %>
+      <br>
+        <%= link_to 'Edit your comment?', [:edit, @post, comment] %>
+    <% end %>
+    </div>
+<% end %>

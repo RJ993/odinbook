@@ -1,0 +1,25 @@
+<%= render "layouts/header" %>
+
+  <div>
+    <h1><%=@post.author.username%></h1>
+    <%= @post.content %>
+    <br>
+    <% if current_user == @post.author %>
+    <br>
+     <%= button_to "Delete",
+                    post_path(@post),
+                    method: :delete, data: {
+                    turbo_confirm: "Are you sure?" } %>
+    <br>
+      <%= link_to 'Edit this Post', edit_post_path(@post) %>
+    <% end %>
+  </div>
+
+<div>
+    <h2>Add a comment:</h2>
+    <%= turbo_frame_tag "new_post_comment", src: new_post_comment_path(@post) %>
+</div>
+
+<div id="comments">
+  <%= render @comments %>
+</div>
