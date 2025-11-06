@@ -1,0 +1,4 @@
+<%= form_with model: [post, post.likes.build] do |form| %>
+        <%= form.hidden_field :supporter_id, :value => current_user.id %>
+        <%= form.submit value: "Like", data: { action: "likes#addCheck" } %>
+<% end %>

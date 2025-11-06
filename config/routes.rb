@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   end
   resources :posts do
     resources :comments, only: [ :new, :create, :edit, :update, :destroy ]
+    resources :likes, only: [ :create, :destroy ]
   end
 
   # resources :comments, only: [ :edit, :update, :destroy ]

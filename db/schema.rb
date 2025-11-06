@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_31_174443) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_04_195504) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -32,6 +32,15 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_31_174443) do
     t.integer "status"
     t.index ["followed_id"], name: "index_follows_on_followed_id"
     t.index ["follower_id"], name: "index_follows_on_follower_id"
+  end
+
+  create_table "likes", force: :cascade do |t|
+    t.bigint "supporter_id", null: false
+    t.bigint "liked_post_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["liked_post_id"], name: "index_likes_on_liked_post_id"
+    t.index ["supporter_id"], name: "index_likes_on_supporter_id"
   end
 
   create_table "posts", force: :cascade do |t|
@@ -59,5 +68,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_31_174443) do
   add_foreign_key "comments", "users", column: "author_id"
   add_foreign_key "follows", "users", column: "followed_id"
   add_foreign_key "follows", "users", column: "follower_id"
+  add_foreign_key "likes", "posts", column: "liked_post_id"
+  add_foreign_key "likes", "users", column: "supporter_id"
   add_foreign_key "posts", "users", column: "author_id"
 end

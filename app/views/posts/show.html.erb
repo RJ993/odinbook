@@ -14,6 +14,16 @@
       <%= link_to 'Edit this Post', edit_post_path(@post) %>
     <% end %>
   </div>
+  <br>
+  <div data-controller="likes" data-likes-hide-class="hide" data-likes-count-value="<%= @post.likes.count %>" data-likes-existence-value="<%= Like.where("supporter_id = ? AND liked_post_id = ?", current_user.id, @post.id).exists? %>">
+        <div data-likes-target="likeButton">
+          <%= render "likes/form", post: @post %>
+        </div>
+        <div data-likes-target="likedButton" class="hide">
+            <%= button_to "Liked", post_like_path(@post, 0), method: :delete, data: { action: "likes#removeCheck" } %>
+        </div>
+          <p data-likes-target="counter"></p>
+      </div>
 
 <div>
     <h2>Add a comment:</h2>

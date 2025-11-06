@@ -8,4 +8,6 @@ class User < ApplicationRecord
   has_many :follows, dependent: :destroy
   has_many :followers, through: :follows, source: :follower
   has_many :followed, through: :follows, source: :followed
+  has_many :liked_posts, through: :likes, source: :liked_post
+  has_many :likes, foreign_key: "supporter_id", dependent: :destroy
 end
