@@ -1,0 +1,8 @@
+<%= turbo_frame_tag "users" do %>
+    <% @users.each do |user| %>
+        <%= user.username %>
+        <%= render "follows/form", user: user %>
+        <br>
+        <br>
+    <% end %>
+<% end %>

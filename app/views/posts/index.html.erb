@@ -1,6 +1,35 @@
 <%= render "layouts/header" %>
 
+
+
+
+<h1>Your Posts:</h1>
+
 <%= turbo_frame_tag "new_post", src: new_post_path %>
 <div id="posts">
   <%= render @posts %>
 </div>
+
+<h1>People you follow:</h1>
+
+<% if @follows != nil %>
+  <% @follows.each do |follow| %>
+    <%= follow.followed.username %>
+  <% end %>
+<% else %>
+ <p>You follow no one</p>
+<% end %>
+
+<h1>Follow Requests:</h1>
+<% if @requests != nil %>
+  <% @requests.each do |request| %>
+    <%= request.follower.username %>
+    <%= render "follows/request", user: request.follower %>
+  <% end %>
+<% else %>
+ <p>No requests</p>
+<% end %>
+
+<h1>Other people on the platform:</h1>
+
+<%= turbo_frame_tag "users", src: users_path %>

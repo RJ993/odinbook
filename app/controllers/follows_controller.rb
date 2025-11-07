@@ -1,7 +1,6 @@
 class FollowsController < ApplicationController
   def create
-    @user = User.find(params[:id])
-    @follow = @user.follows.build(follow_params)
+    @follow = Follow.build(follow_params)
 
     if @follow.save
       flash[:notice] = "Request has been sent"
@@ -11,7 +10,7 @@ class FollowsController < ApplicationController
   end
 
   def update
-    @user = User.find(params[:id])
+    @user = User.find(params[:user_id])
     @follow = Follow.find_by(followed: current_user, follower: @user)
 
     if @follow.update(follow_params)

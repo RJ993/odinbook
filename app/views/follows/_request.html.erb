@@ -1,0 +1,6 @@
+<%= form_with model: [user, Follow.find_by(followed: current_user, follower: user )], method: :patch do |form| %>
+        <%= form.hidden_field :followed_id, :value => current_user.id %>
+        <%= form.hidden_field :follower_id, :value => user.id %>
+        <%= form.hidden_field :status, :value => :accepted %>
+        <%= form.submit %>
+<% end %>
