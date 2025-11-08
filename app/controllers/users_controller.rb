@@ -5,6 +5,8 @@ class UsersController < ApplicationController
   end
 
   def show
+    @user = User.find(params[:id])
+    @profile = Profile.find_by(user: @user)
   end
 
   private
